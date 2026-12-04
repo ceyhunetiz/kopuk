@@ -41,13 +41,6 @@ body:not(.lang-en) .en{display:none!important}body.lang-en .tr{display:none!impo
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:var(--plumink);font:900 19px Nunito,sans-serif;text-decoration:none;padding:16px 28px;border-radius:99px;min-height:56px;box-shadow:0 6px 0 color-mix(in srgb,var(--plum) 60%,#000)}
 .btn:hover{transform:translateY(2px);box-shadow:0 4px 0 color-mix(in srgb,var(--plum) 60%,#000)}
 .btn:focus-visible,.lang button:focus-visible,.share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.prog{max-width:30em;margin:0 0 24px;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 color-mix(in srgb,var(--plum) 20%,transparent)}
-.prog .nums{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
-.prog .raised{font-size:clamp(26px,3.4vw,34px);font-weight:900;white-space:nowrap}
-.prog .goal{color:var(--soft);font-size:15px;white-space:nowrap}
-.track{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
-.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--plum));transition:width 1s ease}
-.prog .upd{color:var(--soft);font-size:13px;margin-top:8px}
 .scene{margin:0;position:relative}
 .scene img{display:block;width:100%;height:auto;border-radius:32px;border:6px solid #fff;box-shadow:0 14px 0 rgba(162,79,28,.22);transform:rotate(1.5deg)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.scene{order:2}.cta{order:3}.hero h1{order:1}}
@@ -64,11 +57,6 @@ body:not(.lang-en) .en{display:none!important}body.lang-en .tr{display:none!impo
       <h1><span class="tr">Köpük'ün tedavisine yardım et</span><span class="en">Help Köpük get treatment</span></h1>
       <p class="lead tr">Köpük arka bacaklarını kullanamıyor. MR'da omuriliğine bastıran bir kitle bulundu. Tetkik ve tedavi masraflarını birlikte karşılamaya çalışıyoruz.</p>
       <p class="lead en">Köpük can't use his back legs. An MRI found a mass pressing on his spinal cord. We're raising money together to cover his tests and treatment.</p>
-      <div class="prog" aria-live="polite">
-        <div class="nums"><span class="raised" id="raised"></span><span class="goal"><span class="tr">Hedef: </span><span class="en">Goal: </span><b id="goal"></b></span></div>
-        <div class="track"><div class="fill" id="fill"></div></div>
-        <div class="upd"><span class="tr">Son güncelleme: </span><span class="en">Last updated: </span><span id="upd"></span></div>
-      </div>
       <div class="cta">
         <a class="btn" id="donate" href="#bagis"><span class="tr">Bağış yap</span><span class="en">Donate</span> <span aria-hidden="true">→</span></a>
       </div>
@@ -226,23 +214,11 @@ footer{text-align:center;color:var(--soft);font-size:14px}
 
 <script>
 {
-  const RAISED = 2400, GOAL = 19550, UPDATED = "04.12.2026";
-  const tl = n => n.toLocaleString("tr-TR") + " TL";
-  const pctOf = Math.min(100, GOAL ? RAISED / GOAL * 100 : 0);
-  const paint = () => {
-    const en = document.body.classList.contains("lang-en");
-    document.getElementById("raised").textContent = tl(RAISED) + (en ? " raised" : " toplandı");
-  };
-  document.getElementById("goal").textContent = tl(GOAL);
-  document.getElementById("upd").textContent = UPDATED;
-  requestAnimationFrame(() => document.getElementById("fill").style.width = Math.max(pctOf, 1.5) + "%");
-  paint();
   const setLang = l => {
     document.body.classList.toggle("lang-en", l === "en");
     document.documentElement.lang = l;
     document.getElementById("b-tr").setAttribute("aria-pressed", l === "tr");
     document.getElementById("b-en").setAttribute("aria-pressed", l === "en");
-    paint();
     try { localStorage.setItem("kopuk-lang", l); } catch (e) {}
   };
   document.getElementById("b-tr").onclick = () => setLang("tr");
