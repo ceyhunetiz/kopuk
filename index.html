@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#fbdcb4">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köpük'e Yardım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, everyday: a ginger cat's get-well appeal
+   IDEA a handmade get-well card; Köpük means foam, so soft foam bubbles carry it
+   PICTURE Köpük's own photo, framed like a pinned snapshot
+   COLOUR Köpük's own coat: pale ginger bands with soft tabby stripes, white ground, ginger accent, paw-pad pink
+   TYPE Nunito 900 for titles, Nunito for text
+   LAYOUT laptop: title and button left, cat scene right; phone: title, scene, button */
+:root{color-scheme:light;--bg:light-dark(#fffcf7,#1e1510);--band:light-dark(#fbdcb4,#4e2e1c);--ink:light-dark(#2e1a0e,#fbeee0);--soft:light-dark(#7a5338,#d9bba2);--plum:light-dark(#b25a20,#f5a868);--plumink:light-dark(#fffcf7,#24150c);--pink:light-dark(#e99a98,#f0aaa8);--card:light-dark(#fff,#2a1c14);--line:light-dark(#f3dcc4,#4a3224);--tabby:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='70'%3E%3Cpath d='M-10 18 Q30 4 70 18 T150 18 T230 18 M-50 52 Q-10 38 30 52 T110 52 T190 52' fill='none' stroke='%23e89a55' stroke-width='9' stroke-linecap='round' opacity='.28'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+body:not(.lang-en) .en{display:none!important}body.lang-en .tr{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top,.give{background-color:var(--band);background-image:var(--tabby);background-size:160px 70px}
+.bar{display:flex;justify-content:flex-end;max-width:1100px;margin:0 auto 8px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{font:800 14px Nunito,sans-serif;background:none;color:var(--ink);border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--band)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.lead{font-size:19px;max-width:30em;margin:16px 0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:var(--plumink);font:900 19px Nunito,sans-serif;text-decoration:none;padding:16px 28px;border-radius:99px;min-height:56px;box-shadow:0 6px 0 color-mix(in srgb,var(--plum) 60%,#000)}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 color-mix(in srgb,var(--plum) 60%,#000)}
+.btn:focus-visible,.lang button:focus-visible,.share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.prog{max-width:30em;margin:0 0 24px;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 color-mix(in srgb,var(--plum) 20%,transparent)}
+.prog .nums{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.prog .raised{font-size:clamp(26px,3.4vw,34px);font-weight:900;white-space:nowrap}
+.prog .goal{color:var(--soft);font-size:15px;white-space:nowrap}
+.track{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--plum));transition:width 1s ease}
+.prog .upd{color:var(--soft);font-size:13px;margin-top:8px}
+.scene{margin:0;position:relative}
+.scene img{display:block;width:100%;height:auto;border-radius:32px;border:6px solid #fff;box-shadow:0 14px 0 rgba(162,79,28,.22);transform:rotate(1.5deg)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.scene{order:2}.cta{order:3}.hero h1{order:1}}
+</style>
+<header class="band top">
+  <div class="bar">
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="b-tr" aria-pressed="true">TR</button>
+      <button id="b-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <div class="txt">
+      <h1><span class="tr">Köpük'ün tedavisine yardım et</span><span class="en">Help Köpük get treatment</span></h1>
+      <p class="lead tr">Köpük arka bacaklarını kullanamıyor. MR'da omuriliğine bastıran bir kitle bulundu. Tetkik ve tedavi masraflarını birlikte karşılamaya çalışıyoruz.</p>
+      <p class="lead en">Köpük can't use his back legs. An MRI found a mass pressing on his spinal cord. We're raising money together to cover his tests and treatment.</p>
+      <div class="prog" aria-live="polite">
+        <div class="nums"><span class="raised" id="raised"></span><span class="goal"><span class="tr">Hedef: </span><span class="en">Goal: </span><b id="goal"></b></span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="upd"><span class="tr">Son güncelleme: </span><span class="en">Last updated: </span><span id="upd"></span></div>
+      </div>
+      <div class="cta">
+        <a class="btn" id="donate" href="#bagis"><span class="tr">Bağış yap</span><span class="en">Donate</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="scene"><img src="kopuk1.jpg" alt="Köpük battaniyenin üstünde uzanmış / Köpük lying on a blanket" width="1200" height="894"></figure>
+  </div>
+</header>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.story h2,.costs h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+.story p{margin:0 0 14px;max-width:36em}
+.steps{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.steps li{position:relative;padding:0 0 22px 24px}
+.steps li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--card);border:3px solid var(--plum)}
+.steps li.done::before{background:var(--pink);border-color:var(--pink)}
+.steps b{display:block}
+.steps span.s{color:var(--soft);font-size:15px}
+@media(max-width:700px){.story{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap story">
+    <div>
+      <h2><span class="tr">Köpük'ün hikâyesi</span><span class="en">Köpük's story</span></h2>
+      <p class="tr">Köpük'e dört kişi birlikte bakıyoruz. Genellikle B1 yurdunda kalıyor, çoğu zaman da benim odamın önünde yaşıyor. Bir süre önce arka bacaklarını kullanamaz hale geldi. Veterinere götürdük ve MR çekildi: omuriliğine bastıran bir kitle var ve arka bacaklarının çalışmamasının ana sebebi büyük ihtimalle bu.</p>
+      <p class="en">Four of us look after Köpük together. He usually stays at the B1 dorm, and most of the time he lives right outside my room. A while ago he stopped being able to use his back legs. We took him to the vet and he had an MRI: there's a mass pressing on his spinal cord, and it's most likely the main reason his back legs don't work.</p>
+      <p class="tr">Veterinerimizle tedavi seçeneklerini (biyopsi, ameliyat, ağrı kontrolü) konuşuyoruz. Tetkikler, tedavi ve sonrasındaki bakım kendi başımıza karşılayamayacağımız kadar pahalı. Her bağış, ne kadar küçük olursa olsun, çok fark yaratıyor.</p>
+      <p class="en">We're discussing treatment options with our vet (biopsy, surgery, pain control). Tests, treatment and aftercare cost more than we can cover on our own. Every donation, however small, makes a real difference.</p>
+    </div>
+    <ol class="steps">
+      <li class="done"><b class="tr">Arka bacakları tutmuyor</b><b class="en">Back legs stop working</b><span class="s tr">Veteriner muayenesi</span><span class="s en">First vet visit</span></li>
+      <li class="done"><b class="tr">MR çekildi</b><b class="en">MRI done</b><span class="s tr">Omuriliğe bastıran bir kitle bulundu</span><span class="s en">A mass pressing on the spinal cord found</span></li>
+      <li><b class="tr">Tedavi kararı</b><b class="en">Treatment decision</b><span class="s tr">Biyopsi ve tedavi seçenekleri konuşuluyor</span><span class="s en">Discussing biopsy and treatment options</span></li>
+      <li><b class="tr">Bakım ve kontroller</b><b class="en">Care and check-ups</b><span class="s tr">İlaçlar, ağrı kontrolü, kontroller</span><span class="s en">Medication, pain control, check-ups</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.mri{background:color-mix(in srgb,var(--band) 22%,var(--bg))}
+.mri h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:8px}
+.mri .sub{color:var(--soft);margin:0 0 20px;max-width:40em}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.f{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.f.main{border-color:var(--plum)}
+.f .lvl{display:inline-block;font-size:13px;font-weight:800;color:var(--plum);margin-bottom:4px}
+.f b{display:block;font-size:19px;font-weight:800;margin-bottom:6px}
+.f p{margin:0;font-size:16px}
+</style>
+<section class="band mri">
+  <div class="wrap">
+    <h2><span class="tr">MR ne gösterdi?</span><span class="en">What the MRI showed</span></h2>
+    <p class="sub tr">Veteriner raporunun sade bir özeti. Kesin teşhis için ek tetkik gerekiyor.</p>
+    <p class="sub en">A plain summary of the vet's report. More tests are needed for a firm diagnosis.</p>
+    <div class="find">
+      <div class="f main"><b class="tr">Omuriliğe bastıran kitle</b><b class="en">A mass pressing on the spinal cord</b><p class="tr">Omuriliğe sol taraftan bastırıyor, sırt kaslarına doğru uzanıyor ve omur kemiğini de etkilemiş. Arka bacakların çalışmamasının büyük ihtimalle ana sebebi bu.</p><p class="en">It presses on the cord from the left, reaches into the back muscles and has affected the vertebra. It's most likely the main reason his back legs don't work.</p></div>
+      <div class="f"><b class="tr">Disk fıtıkları</b><b class="en">Disc herniations</b><p class="tr">Omuriliğe önden bastıran bir fıtık ve bel-kuyruk bölgesinde sinir çıkışlarını daraltan bir fıtık daha var.</p><p class="en">One herniation presses on the cord from the front, and another narrows the nerve exits near the base of the tail.</p></div>
+      <div class="f"><b class="tr">Küçük nodüller</b><b class="en">Small nodules</b><p class="tr">Milimetrik nodüller görülmüş. Kitlenin yayılması olup olmadığı belli değil, ek tetkik gerekiyor.</p><p class="en">Tiny nodules were seen. It isn't known yet whether the mass has spread; more tests are needed.</p></div>
+      <div class="f"><b class="tr">Biyopsi ve tedavi planı</b><b class="en">Biopsy and a treatment plan</b><p class="tr">Kitlenin ne olduğu ancak biyopsiyle kesinleşir. Tedavi kararını veterinerimizle birlikte vereceğiz.</p><p class="en">Only a biopsy can show what the mass is. We'll decide on treatment together with our vet.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}
+.pics figure{margin:0}
+.pics img{display:block;width:100%;height:auto;border-radius:24px}
+.pics figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.pics{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap pics">
+    <figure><img src="kopuk2.jpg" alt="Köpük mama kabının başında / Köpük at his food bowl" width="900" height="822" loading="lazy"><figcaption><span class="tr">Arka bacaklarını kullanamasa da iştahı yerinde</span><span class="en">His back legs don't work, but his appetite does</span></figcaption></figure>
+    <figure><img src="kopuk3.jpg" alt="Köpük kanepede uyuyor / Köpük asleep on the sofa" width="900" height="859" loading="lazy"><figcaption><span class="tr">Kanepede dinlenirken</span><span class="en">Resting on the sofa</span></figcaption></figure>
+  </div>
+</section>
+
+<style>
+.costs{background:color-mix(in srgb,var(--band) 28%,var(--bg))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.item b{display:block;font-size:19px;font-weight:800}
+.item p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.note{margin:22px 0 0;max-width:42em}
+</style>
+<section class="band costs">
+  <div class="wrap">
+    <h2><span class="tr">Bağışlar nereye gidiyor</span><span class="en">Where the money goes</span></h2>
+    <div class="grid">
+      <div class="item"><b class="tr">MR ve tetkikler</b><b class="en">MRI and tests</b><p class="tr">Teşhis için yapılan çekim ve testler</p><p class="en">Scans and tests for the diagnosis</p></div>
+      <div class="item"><b class="tr">Biyopsi ve tedavi</b><b class="en">Biopsy and treatment</b><p class="tr">Kitlenin ne olduğunu anlamak ve gerekirse ameliyat</p><p class="en">Finding out what the mass is, and surgery if needed</p></div>
+      <div class="item"><b class="tr">Hastane ve ilaçlar</b><b class="en">Hospital and medication</b><p class="tr">Yatış, ağrı kesici ve antibiyotikler</p><p class="en">Hospital stay, pain relief, antibiotics</p></div>
+      <div class="item"><b class="tr">Bakım</b><b class="en">Care</b><p class="tr">Ağrı kontrolü, günlük bakım ve kontroller</p><p class="en">Pain control, daily care and check-ups</p></div>
+    </div>
+    <p class="note tr">Tüm veteriner faturalarını ve Köpük'ün durumunu burada paylaşacağız.</p>
+    <p class="note en">We'll share every vet invoice and updates on Köpük here.</p>
+  </div>
+</section>
+
+<style>
+.bills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bills h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+.bills img{display:block;width:100%;height:auto;border-radius:18px;border:2px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl td{padding:10px 0;border-bottom:1px dashed var(--line)}
+.tbl td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.sum td{border-bottom:0;border-top:2px solid var(--ink);font-weight:900;font-size:19px}
+.meta{color:var(--soft);font-size:15px;margin:0 0 10px}
+@media(max-width:700px){.bills{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap bills">
+    <div>
+      <h2><span class="tr">Faturalar</span><span class="en">Invoices</span></h2>
+      <p class="meta"><span class="tr">İstanbul Hayvan Hastanesi · 02.12.2026</span><span class="en">Istanbul Animal Hospital · 2 Dec 2026</span></p>
+      <table class="tbl">
+        <tr><td><span class="tr">MR</span><span class="en">MRI</span></td><td>8.000 TL</td></tr>
+        <tr><td><span class="tr">İlave bölge MR</span><span class="en">MRI, extra region</span></td><td>5.500 TL</td></tr>
+        <tr><td><span class="tr">Tomografi</span><span class="en">CT scan</span></td><td>6.050 TL</td></tr>
+        <tr class="sum"><td><span class="tr">Toplam (ödenmedi)</span><span class="en">Total (unpaid)</span></td><td>19.550 TL</td></tr>
+      </table>
+      <p class="meta" style="margin-top:14px"><span class="tr">Yeni faturaları buraya ekleyeceğiz.</span><span class="en">We'll add new invoices here.</span></p>
+    </div>
+    <img src="fatura-02-12.jpg" alt="Hastane fişi, 02.12.2026 / Hospital receipt" width="900" height="1542" loading="lazy">
+  </div>
+</section>
+
+<style>
+.give{color:var(--ink)}
+.give h2{font-size:clamp(28px,3.6vw,38px)}
+.give p{max-width:36em;margin:12px 0 22px}
+.give .btn{background:var(--plumink);color:var(--plum);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.share{font:800 16px Nunito,sans-serif;background:var(--card);color:var(--ink);border:2px solid currentColor;border-radius:99px;padding:12px 22px;min-height:48px;cursor:pointer;margin-left:10px}
+.iban{background:var(--card);color:var(--ink);box-shadow:0 6px 0 color-mix(in srgb,var(--plum) 25%,transparent);border-radius:24px;padding:clamp(18px,3vw,28px);max-width:640px;margin:0 0 20px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:15px;opacity:.8;align-self:center}
+.row b{font-size:18px;font-weight:800}
+a[x-apple-data-detectors],.num a{color:inherit!important;text-decoration:none!important;font:inherit!important}
+.num{font-size:clamp(17px,2.6vw,24px)!important;letter-spacing:.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.share.solid{background:var(--plum);color:var(--plumink);border-color:var(--plum);margin-left:0}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:2px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{text-align:center;color:var(--soft);font-size:14px}
+</style>
+<section class="band give" id="bagis">
+  <div class="wrap">
+    <h2><span class="tr">Köpük için bağış yap</span><span class="en">Donate to Köpük</span></h2>
+    <p class="tr">Bağışlarınızı aşağıdaki IBAN'a havale/EFT ile gönderebilirsiniz. Bağış yapamıyorsanız bu sayfayı paylaşmanız da çok büyük destek.</p>
+    <p class="en">You can donate by bank transfer to the IBAN below. If you can't donate, sharing this page helps a lot too.</p>
+    <div class="iban">
+      <div class="row"><span class="k tr">Alıcı</span><span class="k en">Recipient</span><b>Teoman Ceyhun Etiz</b></div>
+      <div class="row"><span class="k">IBAN</span><b class="num" id="iban">TR95 0006 2001 2280 0006 6657 92</b></div>
+      <div class="row"><span class="k tr">Açıklama</span><span class="k en">Reference</span><b><span class="tr">Adınız ve soyadınız</span><span class="en">Your full name</span></b></div>
+    </div>
+    <div class="acts">
+      <button class="share solid" id="copyiban"><span class="tr">IBAN'ı kopyala</span><span class="en">Copy IBAN</span></button>
+      <button class="share" id="share"><span class="tr">Sayfa bağlantısını kopyala</span><span class="en">Copy page link</span></button>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const RAISED = 0, GOAL = 19550, UPDATED = "04.12.2026";
+  const tl = n => n.toLocaleString("tr-TR") + " TL";
+  const pctOf = Math.min(100, GOAL ? RAISED / GOAL * 100 : 0);
+  const paint = () => {
+    const en = document.body.classList.contains("lang-en");
+    document.getElementById("raised").textContent = tl(RAISED) + (en ? " raised" : " toplandı");
+  };
+  document.getElementById("goal").textContent = tl(GOAL);
+  document.getElementById("upd").textContent = UPDATED;
+  requestAnimationFrame(() => document.getElementById("fill").style.width = Math.max(pctOf, 1.5) + "%");
+  paint();
+  const setLang = l => {
+    document.body.classList.toggle("lang-en", l === "en");
+    document.documentElement.lang = l;
+    document.getElementById("b-tr").setAttribute("aria-pressed", l === "tr");
+    document.getElementById("b-en").setAttribute("aria-pressed", l === "en");
+    paint();
+    try { localStorage.setItem("kopuk-lang", l); } catch (e) {}
+  };
+  document.getElementById("b-tr").onclick = () => setLang("tr");
+  document.getElementById("b-en").onclick = () => setLang("en");
+  try { const s = localStorage.getItem("kopuk-lang"); if (s) setLang(s); } catch (e) {}
+  const ci = document.getElementById("copyiban");
+  ci.onclick = async () => {
+    const old = ci.innerHTML;
+    const v = document.getElementById("iban").textContent.replace(/\s/g, "");
+    try { await navigator.clipboard.writeText(v); ci.textContent = document.body.classList.contains("lang-en") ? "Copied!" : "Kopyalandı!"; }
+    catch (e) { ci.textContent = v; }
+    setTimeout(() => ci.innerHTML = old, 2000);
+  };
+  const sh = document.getElementById("share");
+  sh.onclick = async () => {
+    const old = sh.innerHTML;
+    try { await navigator.clipboard.writeText(location.href); sh.textContent = document.body.classList.contains("lang-en") ? "Copied!" : "Kopyalandı!"; }
+    catch (e) { sh.textContent = location.href; }
+    setTimeout(() => sh.innerHTML = old, 2000);
+  };
+}
+</script>
+</body>
+</html>
